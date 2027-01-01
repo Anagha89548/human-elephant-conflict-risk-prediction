@@ -1,0 +1,278 @@
+# 🐘 Human-Elephant Conflict Risk Prediction System
+
+An experimental data science and machine learning project that analyses geographical, environmental, climatic, and historical factors associated with human-elephant conflict.
+
+The project demonstrates how machine learning and location-based analysis can be used to explore historical conflict patterns and identify locations near previous conflict records.
+
+> **Disclaimer:** This project currently uses an artificially generated synthetic dataset for educational and experimental purposes. It is not intended for real-world wildlife monitoring, reliable conflict prediction, or emergency warnings.
+
+---
+
+## 📌 Project Overview
+
+Human-elephant conflict is a significant challenge in areas where human settlements, agricultural lands, and elephant habitats overlap.
+
+This project aims to demonstrate a data-driven approach to analysing human-elephant conflict patterns using environmental, climatic, geographical, and historical information.
+
+It combines data analytics, machine learning, geographical distance calculations, and an interactive Streamlit dashboard.
+
+---
+
+## 🎯 Objectives
+
+- Analyse historical human-elephant conflict patterns.
+- Explore environmental and climatic factors associated with conflict records.
+- Perform data cleaning and preprocessing.
+- Conduct Exploratory Data Analysis (EDA).
+- Develop machine learning classification models.
+- Address class imbalance using SMOTE.
+- Perform location-based historical conflict analysis.
+- Build an interactive dashboard using Streamlit.
+
+---
+
+## 📂 Dataset Description
+
+The project uses an artificially generated synthetic dataset containing 750 observations.
+
+The dataset includes features related to:
+
+- Observation date and time.
+- Geographical coordinates.
+- Rainfall.
+- Temperature.
+- Humidity.
+- Vegetation index.
+- Water availability.
+- Distance from forest areas.
+- Distance from human settlements.
+- Crop activity.
+- Previous conflict records.
+- Synthetic conflict status.
+- Synthetic incident type and severity.
+
+**Target Variable:**
+
+`Conflict_Recorded_Synthetic`
+
+- `0` – No synthetic conflict recorded.
+- `1` – Synthetic conflict recorded.
+
+The geographical coordinates and incident information are artificially generated and do not represent verified real-world incidents.
+
+---
+
+## ⚙️ Project Workflow
+
+### 1. Data Understanding
+- Dataset exploration.
+- Feature identification.
+- Data type inspection.
+- Statistical summaries.
+
+### 2. Data Cleaning
+- Missing value handling.
+- Duplicate checking.
+- Data consistency checking.
+
+### 3. Data Preprocessing
+- Feature selection.
+- Categorical encoding.
+- Feature scaling.
+- Training and testing data preparation.
+
+### 4. Exploratory Data Analysis
+- Conflict distribution analysis.
+- Seasonal pattern analysis.
+- Environmental factor analysis.
+- Statistical visualisations.
+- Correlation analysis.
+
+### 5. Feature Engineering
+- Geographical feature creation.
+- Historical conflict features.
+- Nearby conflict count and rate calculations.
+
+### 6. Machine Learning
+The following algorithms and techniques are explored:
+
+- Logistic Regression.
+- Random Forest.
+- SMOTE for handling class imbalance.
+
+### 7. Model Evaluation
+
+Models are evaluated using:
+
+- Accuracy.
+- Precision.
+- Recall.
+- F1-score.
+- ROC-AUC.
+- Average Precision.
+
+### 8. Interactive Dashboard
+
+A Streamlit application provides:
+
+- Dataset overview.
+- Browser-based GPS location retrieval.
+- Manual latitude and longitude input.
+- Search radius selection.
+- Location-based historical analysis.
+- Nearby synthetic conflict records.
+- Interactive visualisations.
+- Colour-coded demonstration categories.
+
+---
+
+## 🗺️ Location-Based Analysis
+
+The dashboard calculates geographical distances using the Haversine formula.
+
+It identifies synthetic historical conflict records within the user-selected search radius.
+
+The current demonstration uses the following distance categories:
+
+| Distance to nearest synthetic conflict record | Display Category |
+|---|---|
+| Less than 1 km | High Risk |
+| 1–3 km | Moderate-High Risk |
+| 3–5 km | Moderate Risk |
+| More than 5 km | Lower Proximity |
+| No record within selected radius | No Historical Record |
+
+These categories are illustrative distance-based indicators, not scientifically validated wildlife risk levels.
+
+The GPS feature retrieves the user's device location. It does not track elephants.
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualisation |
+| Seaborn | Statistical visualisation |
+| Scikit-learn | Machine learning |
+| Imbalanced-learn | SMOTE |
+| Plotly | Interactive visualisations |
+| Streamlit | Web application |
+| Streamlit Geolocation | GPS location retrieval |
+| Joblib | Model saving and loading |
+| Git | Version control |
+| GitHub | Project hosting |
+
+---
+
+## 📁 Project Structure
+
+```text
+human-elephant-conflict-risk-prediction/
+│
+├── app/
+│   └── app.py
+│
+├── assets/
+│   ├── forest.jpg
+│   ├── elephant_family.jpg
+│   ├── elephant_alert.jpg
+│   ├── elephant_warning.jpg
+│   └── elephant_caution.jpg
+│
+├── dataset/
+│   ├── raw/
+│   └── processed/
+│       └── human_elephant_conflict_location_features.csv
+│
+├── models/
+│   ├── logistic_regression_smote_location.pkl
+│   └── location_preprocessor.pkl
+│
+├── notebooks/
+│   ├── 01_data_understanding.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   ├── 03_data_preprocessing.ipynb
+│   ├── 04_exploratory_data_analysis.ipynb
+│   └── 05_machine_learning_model.ipynb
+│
+└── README.md
+```
+
+---
+
+## 🚀 Installation and Execution
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/human-elephant-conflict-risk-prediction.git
+```
+
+### Step 2: Navigate to the Project Folder
+
+```bash
+cd human-elephant-conflict-risk-prediction
+```
+
+### Step 3: Install Required Libraries
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn plotly streamlit streamlit-geolocation joblib
+```
+
+### Step 4: Run the Streamlit Application
+
+```bash
+python -m streamlit run app/app.py
+```
+
+The application will open in your web browser.
+
+---
+
+## 📊 Expected Outcomes
+
+- Understanding of factors associated with synthetic conflict records.
+- Visualisation of conflict patterns.
+- Comparison of machine learning classification models.
+- Demonstration of geographical proximity analysis.
+- Interactive visualisation through a Streamlit dashboard.
+
+---
+
+## ⚠️ Limitations
+
+- The current dataset is artificially generated.
+- The model has only been experimentally evaluated using synthetic data.
+- The current dashboard's location-based categories are calculated using geographical distance to synthetic historical conflict records.
+- The saved machine learning model is not yet integrated into the dashboard's location analysis.
+- No live elephant detection or tracking is implemented.
+- The system is not validated for real-world wildlife safety decisions.
+
+---
+
+## 🔮 Future Enhancements
+
+- Integration of verified Forest Department conflict records.
+- GIS-based conflict hotspot visualisation.
+- Integration of machine learning predictions into the dashboard.
+- Time-based conflict pattern analysis.
+- Camera-based elephant detection.
+- Real-time monitoring using authorised IoT devices.
+- Notification support for authorised wildlife officials.
+
+---
+
+## 👩‍💻 Project Purpose
+
+This project is developed as an academic and portfolio-oriented data science and machine learning demonstration.
+
+It explores how data analytics, machine learning, and geographical analysis can contribute to understanding human-elephant conflict patterns.
+
+---
+
+**Protect Wildlife. Protect Nature. 🐘🌿**
